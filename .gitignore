@@ -1,0 +1,65 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Virtual environment ---
+venv/
+env/
+ENV/
+.venv/
+
+# --- Environment variables / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- RAGBench-specific runtime data (never commit user data or generated artifacts) ---
+uploads/
+indexes/
+experiments/
+*.db
+*.sqlite
+*.sqlite3
+ragbench.db
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Testing / coverage ---
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# --- IDE / editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- Jupyter (if you use notebooks for exploration) ---
+.ipynb_checkpoints/
+
+# --- Model caches (sentence-transformers / huggingface downloads) ---
+.cache/

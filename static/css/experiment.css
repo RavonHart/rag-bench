@@ -1,0 +1,87 @@
+/* Page-specific styles for experiment.html */
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.pipeline-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.pipeline-card:hover { background: var(--surface-hover); }
+.pipeline-card.selected { border-color: var(--accent); background: rgba(74, 144, 217, 0.08); }
+
+.pipeline-card .pipeline-name {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: var(--space-1);
+}
+
+.pipeline-card .pipeline-desc {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: var(--space-2);
+}
+
+/* The "signature element" from the design plan: pipeline complexity
+   encoded as connected dots — one dot per processing stage. Dense (1
+   stage: retrieve) shows one dot; the full pipeline (4 stages: retrieve,
+   multi-query, compress, rerank) shows four connected dots. This encodes
+   REAL information (how many stages this pipeline runs) rather than
+   decorating — a person scanning the grid can see pipeline complexity
+   at a glance before reading any description text. */
+.complexity-dots {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.complexity-dots .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.complexity-dots .connector {
+  width: 8px;
+  height: 1px;
+  background: var(--border);
+}
+
+/* --- Loading state during experiment run --- */
+
+.run-status {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  margin-top: var(--space-3);
+}
+
+.run-status.active { display: flex; }
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

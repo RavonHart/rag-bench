@@ -1,0 +1,96 @@
+/* Page-specific styles for dashboard.html */
+
+.summary-bar {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.summary-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summary-stat .label {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.summary-stat .value {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.comparison-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.comparison-table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+}
+
+/* The winning row gets a left-edge accent bar + glow — the "signature"
+   visual moment from the design plan. Applied via a data attribute the
+   template sets, not a hardcoded row index. */
+.comparison-table tr[data-winner="true"] {
+  background: rgba(95, 184, 122, 0.06);
+  box-shadow: inset 3px 0 0 var(--success);
+}
+
+.comparison-table tr[data-status="failed"] {
+  opacity: 0.6;
+}
+
+.metric-null { color: var(--text-dim); }
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.chart-card canvas { max-height: 240px; }
+
+.pipeline-detail {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  display: none;
+}
+
+.pipeline-detail.expanded { display: block; }
+
+.pipeline-detail .answer-text {
+  color: var(--text);
+  margin: var(--space-2) 0;
+  white-space: pre-wrap;
+}
+
+.expand-toggle {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.8rem;
+}

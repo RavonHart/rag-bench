@@ -1,0 +1,57 @@
+# --- Web framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20      # required by FastAPI for UploadFile/form-data support
+
+# --- Settings & data validation ---
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# --- Database ---
+sqlalchemy==2.0.36
+
+# --- Templating ---
+jinja2==3.1.5
+
+# --- RAG frameworks (frozen stack) ---
+langchain==0.3.14
+langchain-text-splitters==0.3.5
+langgraph==0.2.62
+langchain-openai==0.2.14
+# --- Vector store ---
+faiss-cpu==1.13.2
+
+# --- Sparse retrieval ---
+rank_bm25==0.2.2
+
+# --- Cross-encoder reranking (pulls in torch — large install) ---
+sentence-transformers==3.3.1
+
+# --- PDF extraction ---
+pymupdf==1.25.1
+
+# --- LLM + embeddings client ---
+# NOTE: bumped from 1.59.6 -> >=1.69.0 to satisfy
+# openinference-instrumentation-openai's runtime dependency check.
+# Range stays inside langchain-openai==0.2.14's allowed openai
+# bound (>=1.58.1,<2.0.0), confirmed via:
+#   python -c "import importlib.metadata as m; print(m.metadata('langchain-openai').get_all('Requires-Dist'))"
+openai>=1.69.0,<2.0.0
+
+# --- Evaluation ---
+ragas==0.2.10
+datasets==3.2.0
+
+# --- Numerical ---
+numpy>=1.26,<2.0
+
+# --- Observability (Phoenix / OpenTelemetry) ---
+# wrapt MUST stay <2.0.0 — wrapt 2.x changed wrap_function_wrapper()'s
+# call signature (module= kwarg removed/changed), which breaks
+# openinference-instrumentation-openai's internal patching call with:
+#   TypeError: wrap_function_wrapper() got an unexpected keyword argument 'module'
+# This has no visible connection in error messages to wrapt itself —
+# discovered by tracing the failing call through opentelemetry-instrumentation.
+wrapt<2.0.0
+arize-phoenix-otel
+openinference-instrumentation-openai

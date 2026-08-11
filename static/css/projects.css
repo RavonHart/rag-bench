@@ -1,0 +1,66 @@
+/* Page-specific styles for projects.html — layered on top of base.css's
+   shared primitives (.card, .btn, .badge). Only styles unique to THIS
+   page live here, so base.css stays the single source for anything reused. */
+
+.projects-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--space-4);
+}
+
+@media (max-width: 800px) {
+  .projects-layout { grid-template-columns: 1fr; }
+}
+
+.project-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  cursor: pointer;
+  border: 1px solid transparent;
+  margin-bottom: var(--space-1);
+}
+
+.project-list-item:hover { background: var(--surface-hover); }
+.project-list-item.active { border-color: var(--accent); background: var(--surface-hover); }
+
+.project-list-item .name { font-family: var(--font-mono); font-weight: 600; }
+
+.document-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.document-row:last-child { border-bottom: none; }
+
+.document-row .filename {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.upload-zone {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-bottom: var(--space-3);
+}
+
+.upload-zone.dragover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-dim);
+  padding: var(--space-5) var(--space-3);
+  font-size: 0.9rem;
+}

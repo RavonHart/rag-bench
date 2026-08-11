@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — RAGBench{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/dashboard.css">{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Experiment Summary</h2>
+  <div class="summary-bar">
+    <div class="summary-stat">
+      <span class="label">Question</span>
+      <span class="value" style="font-family: var(--font-body); font-weight: 400;">{{ summary.question }}</span>
+    </div>
+    <div class="summary-stat">
+      <span class="label">Status</span>
+      <span class="value">
+        <span class="badge badge-{{ 'success' if summary.status.value == 'completed' else 'warning' }}">
+          {{ summary.status.value }}
+        </span>
+      </span>
+    </div>
+    <div class="summary-stat">
+      <span class="label">Pipelines Run</span>
+      <span class="value">{{ summary.pipeline_count }}</span>
+    </div>
+    {% if summary.failed_count > 0 %}
+    <div class="summary-stat">
+      <span class="label">Failed</span>
+      <span class="value" style="color: var(--error);">{{ summary.failed_count }}</span>
+    </div>
+    {% endif %}
+    {% if summary.winning_pipeline_key %}
+    <div class="summary-stat">
+      <span class="label">Winner</span>
+      <span class="value" style="color: var(--success);">{{ summary.winning_pipeline_key }}</span>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <h2>Comparison</h2>
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Pipeline</th>
+        <th>Faithfulness</th>
+        <th>Relevancy</th>
+        
+        <th>Runtime</th>
+        <th>Tokens</th>
+        <th></th>
+      </tr>
+    </thead>
+<tbody>
+      {% for row in comparison_rows %}
+      <tr data-winner="{{ 'true' if row.pipeline_key == summary.winning_pipeline_key else 'false' }}"
+          data-status="{{ row.status.value }}">
+        <td>{{ row.pipeline_key }}</td>
+        {% if row.status.value == 'success' %}
+          <td>{{ '%.2f'|format(row.faithfulness) if row.faithfulness is not none else '—' }}</td>
+          <td>{{ '%.2f'|format(row.answer_relevancy) if row.answer_relevancy is not none else '—' }}</td>
+          
+          <td>{{ '%.0f'|format(row.total_runtime_ms) + 'ms' if row.total_runtime_ms is not none else '—' }}</td>
+          <td>{{ row.token_usage if row.token_usage is not none else '—' }}</td>
+          <td><span class="expand-toggle" data-pipeline="{{ row.pipeline_key }}">Details</span></td>
+        {% else %}
+          <td colspan="5" style="color: var(--error); font-family: var(--font-body);">
+            Failed: {{ row.error_message }}
+          </td>
+          <td></td>
+        {% endif %}
+      </tr>
+      {% if row.status.value == 'success' %}
+      <tr>
+        <td colspan="7" style="padding: 0; border-bottom: none;">
+          <div class="pipeline-detail" id="detail-{{ row.pipeline_key }}">
+            <strong style="color: var(--text);">Generated Answer</strong>
+            <p class="answer-text">{{ row.generated_answer }}</p>
+
+            <strong style="color: var(--text);">Retrieved Chunks ({{ row.retrieved_chunk_count or 0 }}{% if row.compressed_chunk_count %} → {{ row.compressed_chunk_count }} after compression{% endif %})</strong>
+            <ol>
+              {% for chunk in row.retrieved_chunks %}
+              <li style="margin-bottom: var(--space-1);">{{ chunk[:200] }}{% if chunk|length > 200 %}…{% endif %}</li>
+              {% endfor %}
+            </ol>
+
+            {% if row.sources %}
+            <strong style="color: var(--text);">Sources</strong>
+            <p>{{ row.sources | join(', ') }}</p>
+            {% endif %}
+
+            {% if row.langsmith_trace_url %}
+            <a href="{{ row.langsmith_trace_url }}" target="_blank" rel="noopener">View LangSmith Trace →</a>
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="charts-grid">
+  <div class="card chart-card"><canvas id="chart-faithfulness"></canvas></div>
+  <div class="card chart-card"><canvas id="chart-relevancy"></canvas></div>
+  
+  <div class="card chart-card"><canvas id="chart-latency"></canvas></div>
+</div>
+
+<!-- Chart data passed from Python via Jinja2's |tojson filter — this is
+     the bridge between server-rendered data and client-side Chart.js. -->
+<script>
+  const CHART_DATA = {{ chart_data | tojson }};
+</script>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="/static/js/charts.js"></script>
+{% endblock %}

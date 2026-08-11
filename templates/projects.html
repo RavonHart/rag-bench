@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Projects — RAGBench{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/projects.css">{% endblock %}
+
+{% block content %}
+<div class="projects-layout">
+
+  <!-- Left column: project list + create form -->
+  <div>
+    <div class="card">
+      <h3>New Project</h3>
+      <form id="create-project-form">
+        <input type="text" id="project-name" placeholder="Project name" required style="margin-bottom: var(--space-2);">
+        <input type="text" id="project-description" placeholder="Description (optional)" style="margin-bottom: var(--space-2);">
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Create Project</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Projects</h3>
+      <div id="project-list">
+        <!-- populated by projects.js -->
+        <p class="empty-state">Loading projects…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right column: selected project's documents + actions -->
+  <div id="project-detail">
+    <div class="card empty-state">
+      Select a project, or create one to get started.
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="/static/js/projects.js"></script>{% endblock %}
